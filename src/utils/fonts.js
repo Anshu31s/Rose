@@ -13,6 +13,7 @@ export async function loadFonts() {
     "malayalam", "gurmukhi", "oriya", "urdu", "sinhala", "khmer", "armenian",
     "georgian", "ethiopic", "lao", "myanmar",
   ].map((key) => [key, FALLBACK]));
+  stacks.latin = 'Georgia, "Times New Roman", ' + FALLBACK;
   if (!manifest || manifest.length === 0) return stacks;
   for (const key in stacks) stacks[key] = [];
   // Option B: manifest entries { family, key, file } with .woff2 next to manifest.

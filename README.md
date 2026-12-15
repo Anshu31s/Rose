@@ -18,7 +18,8 @@ Ported from the Vite + React Three Fiber original to **Next.js (App Router)**.
    and open the localhost link.
 3. Fonts — Option A (default, easiest): `src/fonts/manifest.json` contains `[]`.
    The flower uses the fonts already on your computer.
-4. It plays for 30s, then you can **drag to orbit** and **scroll to zoom** into the
+4. The camera shows “I Love You” at 18 seconds, then moves to “मैं तुमसे प्यार करता हूँ” at 23 seconds.
+   After 34 seconds, you can **drag to orbit** and **scroll to zoom** into the
    petals and read every sentence. Press **R** to replay.
    `?seek=18&pause` freezes any moment. `?view=radius,az,el,ty` sets the camera.
 

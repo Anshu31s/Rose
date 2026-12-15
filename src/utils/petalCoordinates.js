@@ -1,7 +1,7 @@
 // Invisible positioning guides for the peony-rose. Nothing here is ever rendered:
 // every surface below only tells sentences where to stand.
 import * as THREE from 'three';
-import { v3, COMP, rng32, Picker, lerpColor, layLine, pack } from './typographyPlacement';
+import { v3, COMP, rng32, Picker, lerpColor, layLine, pushWord, pack } from './typographyPlacement';
 
 const DEG = Math.PI / 180;
 const GOLDEN = 137.50776 * DEG;
@@ -60,6 +60,8 @@ export const STEM = {
 export function buildFlower(entries, { seed = 11, density = 1 } = {}) {
   const rnd = rng32(seed);
   const ctx = { rnd, picker: new Picker(entries, rnd), out: [] };
+  const messages = ['English', 'Hindi'].map((lang) => entries.find((entry) => entry.lang === lang));
+  const focus = [];
   const sp = (x) => x / Math.sqrt(density); // line spacing scales with density
 
   const stemCurve = new THREE.CubicBezierCurve3(STEM.P0, STEM.P1, STEM.P2, STEM.P3);
@@ -199,19 +201,49 @@ export function buildFlower(entries, { seed = 11, density = 1 } = {}) {
     const kk = 0.38;
     const du = 0.98 / veins;
     for (const side of [-1, 1]) {
+      const featuredSide = li === 0 && side === 1;
+      const featuredRow = Math.round(veins * 0.22);
+      const rowGap = 4;
+      const clearance = (delta) => 0.55 * Math.sign(delta) * Math.max(0, 1 - Math.abs(delta) / rowGap);
       for (let j = 0; j < veins; j++) {
-        const u0 = j * du + 0.02;
-        layLine(ctx, {
+        // Leave extra space around the two lines the camera visits.
+        const row = j - featuredRow;
+        const offset = featuredSide ? clearance(row) + clearance(row - rowGap) : 0;
+        const u0 = (j + offset) * du + 0.02;
+        const vein = {
           S,
           line: (t) => [u0 + kk * t, side * t],
           next: (t) => [u0 + du + kk * t, side * t],
           t0: 0.07,
           t1: Math.min(0.93, (0.995 - u0) / kk),
-          fill: 1.6,
+          fill: featuredSide ? 1.06 : 1.6,
           minH: 0.014,
           maxH: 0.12,
           decorate: deco('vein'),
-        });
+        };
+        // Anchor the featured phrases to separate veins, independent of the shuffle.
+        const message = featuredSide && row % rowGap === 0 && messages[row / rowGap];
+        if (message) {
+          const center = row === 0 ? 0.48 : 0.36;
+          const point = (t) => S(...vein.line(t), 1);
+          const speed = point(center + 0.001).distanceTo(point(center - 0.001)) / 0.002;
+          const h = Math.min(0.075, 1.85 * du, 0.42 * speed / message.aspect);
+          const half = h * message.aspect / (2 * speed);
+          const ta = center - half;
+          const tb = center + half;
+          layLine(ctx, { ...vein, t1: ta - 0.015 });
+          pushWord(ctx, {
+            S, line: vein.line, ta, tb, h, ph: message,
+            decorate: (word) => {
+              vein.decorate(word);
+              word.aux = focus.length + 1;
+              focus.push(word.pose[1]);
+            },
+          });
+          layLine(ctx, { ...vein, t0: tb + 0.015 });
+        } else {
+          layLine(ctx, vein);
+        }
       }
       // the leaf's contour, drawn by one continuous chain of sentences
       layLine(ctx, {
@@ -453,5 +485,5 @@ export function buildFlower(entries, { seed = 11, density = 1 } = {}) {
 
   const attributes = pack(ctx.out, rnd);
   const langs = new Set(ctx.out.map((w) => w.ph.lang));
-  return { attributes, count: ctx.out.length, languages: langs.size, headBase };
+  return { attributes, count: ctx.out.length, languages: langs.size, headBase, focus };
 }

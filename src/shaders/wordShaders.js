@@ -26,6 +26,8 @@ uniform float uBloom;
 uniform float uLeaf;
 uniform float uLeafOpen;
 uniform float uSway;
+uniform float uFocus;
+uniform float uPan;
 uniform vec3 uB0;
 uniform vec3 uB1;
 uniform vec3 uB2;
@@ -134,6 +136,11 @@ void main() {
   vec3 base = iColor.rgb;
   vColor = base * (0.28 + 0.8 * diff) * vec3(1.0, 0.95, 0.97)
     + vec3(1.0, 0.86, 0.62) * rim * 0.12 * (0.3 + dot(base, vec3(0.33)));
+  // Move the highlight between the two leaf rows without hiding any words.
+  if (comp == 1.0 && iMeta.w > 0.5) {
+    float highlight = iMeta.w < 1.5 ? 1.0 - uPan : uPan;
+    vColor = mix(vColor, vec3(0.55, 1.08, 0.78), uFocus * highlight);
+  }
   if (wp.y < 0.0) vVis = 0.0;
 
   gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);

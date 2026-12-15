@@ -33,6 +33,8 @@ export default function Experience({ atlas, flower, playId }) {
       uLeafOpen: { value: 0 },
       uSway: { value: 0 },
       uDust: { value: 0 },
+      uFocus: { value: 0 },
+      uPan: { value: 0 },
       uB0: { value: STEM.P0 },
       uB1: { value: STEM.P1 },
       uB2: { value: STEM.P2 },
@@ -71,7 +73,7 @@ export default function Experience({ atlas, flower, playId }) {
       <TypographyFlower atlas={atlas} flower={flower} uniforms={uniforms} />
       <ParticleSystem uniforms={uniforms} />
       <ReflectiveFloor />
-      <CameraController cam={cam} uniforms={uniforms} free={free} />
+      <CameraController cam={cam} uniforms={uniforms} free={free} focus={flower.focus} />
       <EffectComposer multisampling={4}>
         <Bloom mipmapBlur luminanceThreshold={0.86} luminanceSmoothing={0.2} intensity={0.35} radius={0.6} />
         <Vignette eskil={false} offset={0.3} darkness={0.6} />
