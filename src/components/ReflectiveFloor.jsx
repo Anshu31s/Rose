@@ -1,18 +1,20 @@
 'use client';
 import { useMemo } from 'react';
 import * as THREE from 'three';
+import { rng32 } from '../utils/typographyPlacement';
 import { MeshReflectorMaterial } from '@react-three/drei';
 
 // soft noise used to ripple the reflection very slightly, like polished lacquer
 function useNoiseTexture() {
   return useMemo(() => {
+    const random = rng32(42);
     const s = 128;
     const c = document.createElement('canvas');
     c.width = c.height = s;
     const g = c.getContext('2d');
     const img = g.createImageData(s, s);
     for (let i = 0; i < s * s; i++) {
-      const v = 110 + Math.random() * 40;
+      const v = 110 + random() * 40;
       img.data.set([v, v, v, 255], i * 4);
     }
     g.putImageData(img, 0, 0);

@@ -1,17 +1,19 @@
 'use client';
 import { useMemo } from 'react';
 import * as THREE from 'three';
+import { rng32 } from '../utils/typographyPlacement';
 
 /** Fine, slow, warm dust in the air — light motes only, never words. */
 export default function ParticleSystem({ uniforms, count = 700 }) {
   const [geometry, material] = useMemo(() => {
+    const random = rng32(42);
     const pos = new Float32Array(count * 3);
     const seed = new Float32Array(count);
     for (let i = 0; i < count; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const r = 2 + Math.pow(Math.random(), 0.7) * 16;
-      pos.set([Math.cos(a) * r, Math.random() * 13, Math.sin(a) * r], i * 3);
-      seed[i] = Math.random();
+      const a = random() * Math.PI * 2;
+      const r = 2 + Math.pow(random(), 0.7) * 16;
+      pos.set([Math.cos(a) * r, random() * 13, Math.sin(a) * r], i * 3);
+      seed[i] = random();
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));

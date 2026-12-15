@@ -1,7 +1,7 @@
 // Invisible positioning guides for the peony-rose. Nothing here is ever rendered:
 // every surface below only tells sentences where to stand.
 import * as THREE from 'three';
-import { v3, COMP, rng32, Picker, lerpColor, layLine, pushWord, pack } from './typographyPlacement';
+import { v3, COMP, rng32, Picker, lerpColor, layLine, pack } from './typographyPlacement';
 
 const DEG = Math.PI / 180;
 const GOLDEN = 137.50776 * DEG;

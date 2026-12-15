@@ -7,8 +7,14 @@ const FALLBACK =
   '"Nirmala UI","Noto Sans","Segoe UI","Yu Gothic","Malgun Gothic","Microsoft YaHei","Leelawadee UI",serif';
 
 export async function loadFonts() {
-  const stacks = {};
+  const stacks = Object.fromEntries([
+    "latin", "greek", "devanagari", "bengali", "jp", "kr", "sc", "tc",
+    "arabic", "thai", "hebrew", "tamil", "telugu", "gujarati", "kannada",
+    "malayalam", "gurmukhi", "oriya", "urdu", "sinhala", "khmer", "armenian",
+    "georgian", "ethiopic", "lao", "myanmar",
+  ].map((key) => [key, FALLBACK]));
   if (!manifest || manifest.length === 0) return stacks;
+  for (const key in stacks) stacks[key] = [];
   // Option B: manifest entries { family, key, file } with .woff2 next to manifest.
   // Files are served from /fonts/ (copy src/fonts/*.woff2 into public/fonts/).
   await Promise.all(
@@ -27,7 +33,7 @@ export async function loadFonts() {
     })
   );
   for (const k in stacks) {
-    stacks[k] = stacks[k].sort().map((f) => `"${f}"`).join(',') + ',' + FALLBACK;
+    stacks[k] = [...stacks[k].sort().map((f) => `"${f}"`), FALLBACK].join(',');
   }
   return stacks;
 }

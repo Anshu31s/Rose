@@ -16,23 +16,24 @@ export default function CameraController({ cam, uniforms, free }) {
   const controls = useRef(null);
   const target = useRef(new THREE.Vector3(0, 1, 0));
   const curve = useMemo(() => new THREE.CubicBezierCurve3(STEM.P0, STEM.P1, STEM.P2, STEM.P3), []);
-  const tmp = useMemo(() => new THREE.Vector3(), []);
+  const tmp = useRef(new THREE.Vector3());
 
   const view = useMemo(() => {
     if (typeof window === 'undefined') return null;
     const v = new URLSearchParams(window.location.search).get('view');
     if (!v) return null;
-    return v.split(',').map(Number);
+    const values = v.split(',').map(Number);
+    return values.length === 4 && values.every(Number.isFinite) && values[0] > 0 ? values : null;
   }, []);
 
   useFrame(() => {
     if (free) return;
     if (view) Object.assign(cam, { radius: view[0], az: view[1], el: view[2], ty: view[3], follow: 0 });
     // follow the bud as the stem lifts it; keep the whole sculpture in frame on any aspect
-    curve.getPoint(uniforms.uGrow.value, tmp);
-    tmp.y += 0.3 + 0.5 * uniforms.uBudScale.value;
+    curve.getPoint(uniforms.uGrow.value, tmp.current);
+    tmp.current.y += 0.3 + 0.5 * uniforms.uBudScale.value;
     const fixed = new THREE.Vector3(0, cam.ty, 0);
-    target.current.copy(fixed).lerp(tmp, cam.follow);
+    target.current.copy(fixed).lerp(tmp.current, cam.follow);
     const aspect = size.width / size.height;
     const r = cam.radius / Math.min(1, aspect * 0.95);
     const az = cam.az * DEG;

@@ -9,7 +9,7 @@ Ported from the Vite + React Three Fiber original to **Next.js (App Router)**.
 
 ## How to run it
 
-1. Install Node.js 18+ from nodejs.org.
+1. Install Node.js 20.9+ from nodejs.org.
 2. In a terminal inside this folder:
    ```bash
    npm install
@@ -25,7 +25,8 @@ Ported from the Vite + React Three Fiber original to **Next.js (App Router)**.
 ## Option B: exact fonts
 
 ```bash
-mkdir fontsrc & cd fontsrc
+mkdir fontsrc
+cd fontsrc
 npm pack @fontsource/cormorant-garamond @fontsource/noto-serif @fontsource/noto-serif-devanagari @fontsource/noto-serif-bengali @fontsource/noto-serif-jp @fontsource/noto-serif-kr @fontsource/noto-serif-sc @fontsource/noto-serif-tc @fontsource/noto-naskh-arabic @fontsource/noto-serif-thai @fontsource/noto-serif-hebrew @fontsource/noto-serif-tamil @fontsource/noto-serif-telugu @fontsource/noto-serif-gujarati @fontsource/noto-serif-kannada @fontsource/noto-serif-malayalam @fontsource/noto-serif-gurmukhi @fontsource/noto-serif-oriya @fontsource/noto-nastaliq-urdu @fontsource/noto-serif-sinhala @fontsource/noto-serif-khmer @fontsource/noto-serif-armenian @fontsource/noto-serif-georgian @fontsource/noto-serif-ethiopic @fontsource/noto-serif-lao @fontsource/noto-serif-myanmar
 # Windows PowerShell:
 # Get-ChildItem *.tgz | % { $d = $_.Name -replace '.tgz$',''; mkdir $d; tar -xzf $_.Name -C $d }

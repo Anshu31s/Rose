@@ -2,7 +2,6 @@
 import { useLayoutEffect, useMemo, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing';
-import * as THREE from 'three';
 import TypographyFlower from './TypographyFlower';
 import ReflectiveFloor from './ReflectiveFloor';
 import ParticleSystem from './ParticleSystem';
@@ -45,7 +44,6 @@ export default function Experience({ atlas, flower, playId }) {
   const cam = useMemo(() => ({}), []);
 
   useLayoutEffect(() => {
-    setFree(false);
     const tl = createGrowthTimeline(uniforms, cam, { onComplete: () => setFree(true) });
     // dev helpers: ?seek=12 jumps into the growth, &pause freezes it there
     if (typeof window !== 'undefined') {
@@ -60,6 +58,8 @@ export default function Experience({ atlas, flower, playId }) {
   }, [uniforms, cam, playId]);
 
   useFrame((_, dt) => {
+    // Three.js uniforms are intentionally mutable GPU state, not React render state.
+    // eslint-disable-next-line react-hooks/immutability
     uniforms.uTime.value += Math.min(dt, 0.05);
   });
 
